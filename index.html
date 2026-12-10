@@ -141,7 +141,7 @@ a{color:inherit}
 .btn svg{width:15px;height:15px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn[aria-pressed="true"]{background:var(--edl-dark-blue);border-color:var(--edl-dark-blue);color:#fff}
-@media (max-width:1100px){.seg button span{display:none}}
+@media (max-width:1100px){.seg:not(.pwr-seg) button span{display:none}}
 @media (max-width:560px){.controls .btn span{display:none}.sel{max-width:150px}}
 
 /* ---------- Summary ---------- */
@@ -299,10 +299,12 @@ button.tch:hover{border-color:var(--ink-3);color:var(--ink)}
 .ev.avance .dot{background:var(--edl-seafoam);transform:scale(1.25)}
 .ev.new .dot{background:var(--accent)}
 .ev .bd{min-width:0}
-.ev .bd p{margin:0;font-size:14px;line-height:1.45}
-.ev .bd button{border:0;background:none;padding:0;text-align:left;font-size:12.5px;color:var(--accent-text);font-weight:600;margin-top:2px;line-height:1.35}
-.ev .bd button:hover{text-decoration:underline}
-.ev .bd .m{font:500 10.5px/1.2 var(--f-data);color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-top:3px;display:flex;gap:6px;align-items:center}
+.ev .bd button{border:0;background:none;padding:0;text-align:left;font-size:14px;color:var(--edl-dark-blue);font-weight:650;margin:0 0 3px;line-height:1.3;display:block}
+:root[data-theme="dark"] .ev .bd button{color:var(--accent-text)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ev .bd button{color:var(--accent-text)}}
+.ev .bd button:hover{text-decoration:underline;color:var(--accent-text)}
+.ev .bd p{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.ev .bd .m{font:500 10.5px/1.2 var(--f-data);color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-top:4px;display:flex;gap:6px;align-items:center}
 .hitos{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 @media (min-width:1001px){.hitos.stick{position:sticky;top:170px}}
 .hitos h3{margin:0;padding:14px 16px;font-size:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
@@ -315,8 +317,9 @@ button.tch:hover{border-color:var(--ink-3);color:var(--ink)}
 .cd span{font:500 9.5px/1 var(--f-data);letter-spacing:.06em;text-transform:uppercase;color:#BDBBE6}
 .cd.soon{background:var(--edl-tangerine);color:#0D0D0D}.cd.soon span{color:#3a1d00}
 .cd.past{background:var(--surface-3);color:var(--ink-3)}.cd.past span{color:var(--ink-3)}
-.hito p{margin:0;font-size:13px;line-height:1.4;color:var(--ink)}
-.hito .m{font:500 10.5px/1.2 var(--f-data);color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.hito .ht-title{display:block;font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.3;margin-bottom:3px}
+.hito p{margin:0;font-size:12.5px;line-height:1.4;color:var(--ink-2)}
+.hito .m{font:500 10.5px/1.2 var(--f-data);color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;display:block}
 
 /* ---------- Table ---------- */
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
@@ -622,6 +625,16 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink
   .report-idx th:nth-child(4), .report-idx td:nth-child(4) { width: 48px; }
   .report-idx th:nth-child(5), .report-idx td:nth-child(5) { width: 106px; }
   .report-idx tr { page-break-inside: avoid; break-inside: avoid; }
+  .report-idx tr.idx-group td { background: #F0F2FF !important; color: #04004E !important; font: 700 8.5pt/1.2 var(--f-data) !important; text-transform: uppercase; letter-spacing: .07em; padding: 6px 6px !important; border-top: 1.5px solid #04004E; border-bottom: 1px solid #C8CEEA; }
+  .idx-link { color: #04004E !important; text-decoration: none; border-bottom: 1px dotted rgba(4,0,78,.35); }
+  .report-divider { page-break-before: always; break-before: page; padding: 36px 28px; border: 1.5px solid #D8DAE2; border-left: 6px solid #04004E; border-radius: 6px; background: #F8F9FC !important; margin-top: 40px; }
+  .report-divider .rd-k { font: 700 9pt/1.2 var(--f-data); text-transform: uppercase; letter-spacing: .12em; color: #041CFF; margin: 0 0 10px; }
+  .report-divider h2 { font: 400 26pt/1.12 var(--f-display); color: #04004E; margin: 0 0 10px; }
+  .report-divider .rd-desc { font-size: 11pt; line-height: 1.55; color: #333; margin: 0 0 18px; }
+  .report-divider .rd-cnt { display: inline-block; background: #04004E; color: #fff; font: 600 9pt/1 var(--f-data); text-transform: uppercase; letter-spacing: .08em; padding: 7px 12px; border-radius: 4px; margin-bottom: 18px; }
+  .report-divider ol { margin: 0; padding-left: 20px; font-size: 10pt; line-height: 1.65; color: #222; }
+  .report-divider li { margin-bottom: 4px; }
+  :is(body.print-ficha, body.print-report-all) .d-sec-themes { display: none !important; }
   
   body.print-ficha .drawer {
     position: static !important;
@@ -888,6 +901,11 @@ footer.foot{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--ink
         <button type="button" data-view="timeline" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 3v18"/><path d="m7 6 3 0M7 12h6M7 18h4"/><circle cx="7" cy="6" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="7" cy="18" r="1.5"/></svg><span>Cronología</span></button>
         <button type="button" data-view="table" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Tabla</span></button>
       </div>
+      <div class="seg pwr-seg" role="group" aria-label="Filtrar por poder">
+        <button type="button" data-power="" aria-pressed="true"><span>Todos</span></button>
+        <button type="button" data-power="legislativo" aria-pressed="false"><span>Legislativo</span></button>
+        <button type="button" data-power="ejecutivo" aria-pressed="false"><span>Ejecutivo</span></button>
+      </div>
       <select class="sel" id="sort" aria-label="Ordenar">
         <option value="att">Prioridad de atención</option>
         <option value="new">Novedades primero</option>
@@ -1024,11 +1042,13 @@ function filtered(o={}){
     qs.every(w=>x.hay.includes(w)));
 }
 const attRank=k=>ATT.findIndex(a=>a.k===k);
+const chgRank=x=>x.change?(x.change==='nuevo'?0:x.change==='avanzo'?1:2):3;
+const byPriority=(a,b)=>attRank(a.att)-attRank(b.att)||b.score-a.score||RISK[b.risk].w-RISK[a.risk].w||b.pv-a.pv||chgRank(a)-chgRank(b)||a.idx-b.idx;
 function sorted(list){
-  const l=list.slice(), chg=x=>x.change?(x.change==='nuevo'?0:x.change==='avanzo'?1:2):3;
+  const l=list.slice();
   const by={
-    att:(a,b)=>attRank(a.att)-attRank(b.att)||b.score-a.score||chg(a)-chg(b)||a.idx-b.idx,
-    new:(a,b)=>chg(a)-chg(b)||(lastEvent(b)>lastEvent(a)?1:lastEvent(b)<lastEvent(a)?-1:0)||attRank(a.att)-attRank(b.att)||a.idx-b.idx,
+    att:byPriority,
+    new:(a,b)=>chgRank(a)-chgRank(b)||byPriority(a,b),
     risk:(a,b)=>RISK[b.risk].w-RISK[a.risk].w||b.pv-a.pv||a.idx-b.idx,
     prob:(a,b)=>(b.prob?PROB[b.prob].v:-1)-(a.prob?PROB[a.prob].v:-1)||RISK[b.risk].w-RISK[a.risk].w||a.idx-b.idx,
     phase:(a,b)=>PHASE_ORDER.indexOf(b.phase)-PHASE_ORDER.indexOf(a.phase)||a.idx-b.idx,
@@ -1204,7 +1224,7 @@ function allEvents(list){
 function evItem(e,i){
   const d=pd(e.d), isNew=d>=new Date(corte.getTime()-40*DAY);
   return `<li class="ev ${e.kind==='avance'?'avance':''} ${isNew&&e.x.change?'new':''}" style="--i:${i}"><time>${d.getDate()}<small>${MSHORT[d.getMonth()]}</small></time><span class="dot"></span>
-    <div class="bd"><p>${esc(e.t)}</p><button type="button" data-id="${e.x.id}">${esc(shortT(e.x.title,90))}</button><div class="m"><span>${e.x.country}</span>·<span>${esc(e.x.number.split(' (')[0])}</span>${e.kind==='avance'?'· <span>Hito</span>':''}</div></div></li>`;
+    <div class="bd"><button type="button" data-id="${e.x.id}">${esc(shortT(e.x.title,95))}</button><p>${esc(e.t)}</p><div class="m"><span>${e.x.country}</span>·<span>${esc(e.x.number.split(' (')[0])}</span>${e.kind==='avance'?'· <span>Hito</span>':''}</div></div></li>`;
 }
 function hitosBlock(ids,title,limit){
   let ms=D.milestones.filter(m=>!ids||ids.has(m.ref)).map(m=>({...m,dd:Math.round((pd(m.d)-today)/DAY)})).sort((a,b)=>a.d<b.d?-1:1);
@@ -1215,7 +1235,8 @@ function hitosBlock(ids,title,limit){
     const cls=m.dd<0?'past':m.dd<=45?'soon':'';
     const big=m.dd<0?'✓':m.dd===0?'Hoy':m.dd;
     const lab=m.dd<0?'vencido':m.dd===0?'':plural(m.dd,'día','días');
-    return `<button type="button" class="hito" data-id="${m.ref}"><span class="cd ${cls}"><b>${big}</b><span>${lab}</span></span><span><span class="m">${m.country} · ${esc(fmtD(m.d))}</span><p>${esc(m.t)}</p></span></button>`}).join('')}</div>`;
+    const refItem=byId[m.ref];
+    return `<button type="button" class="hito" data-id="${m.ref}"><span class="cd ${cls}"><b>${big}</b><span>${lab}</span></span><span><span class="m">${m.country} · ${esc(fmtD(m.d))}</span>${refItem?`<span class="ht-title">${esc(shortT(refItem.title,80))}</span>`:''}<p>${esc(m.t)}</p></span></button>`}).join('')}</div>`;
 }
 function renderTimeline(list){
   const ev=allEvents(list), ids=new Set(list.map(x=>x.id));
@@ -1251,7 +1272,7 @@ function renderTable(list){
 
 /* ---------- panorama ---------- */
 function renderPanorama(){
-  const nw=sorted(I.filter(x=>x.change==='nuevo')), av=I.filter(x=>x.change==='avanzo'), up=sorted(I.filter(x=>x.change==='actualizado'));
+  const nw=I.filter(x=>x.change==='nuevo').sort(byPriority), av=I.filter(x=>x.change==='avanzo').sort(byPriority), up=I.filter(x=>x.change==='actualizado').sort(byPriority);
   const pri=I.filter(x=>x.att==='a3'), op=I.filter(x=>x.effect==='oportunidad'), hi=I.filter(x=>x.risk==='alto');
   const kpi=(n,l,s,kc,act)=>`<button type="button" class="kpi" ${act} style="--kc:${kc}"><span>${l}</span><b data-count="${n}">0</b><small>${s}</small></button>`;
   const kpis=`<div class="kpis">
@@ -1368,6 +1389,7 @@ function renderMethod(){
 function render(){
   document.querySelectorAll('.cat').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===S.tab)));
   document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===S.view)));
+  document.querySelectorAll('.pwr-seg [data-power]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.power||null)===S.power)));
   $('#onlyNew').setAttribute('aria-pressed',String(S.onlyNew));
   $('#sort').value=S.sort;
   $('#controls').style.display=isMeasureTab()?'':'none';
@@ -1470,7 +1492,7 @@ function fichaHTML(x,bannerTitle){
     ${x.impacto?`<section class="d-sec"><h3>Impacto para la compañía</h3>${formatImpacto(x.impacto)}</section>`:''}
     ${x.probabilidad?`<section class="d-sec"><h3>Probabilidad</h3>${paras(x.probabilidad)}</section>`:''}
     ${evs.length||futureMs.length?`<section class="d-sec"><h3>Hitos</h3><ol class="tl">${futureMs.map(m=>`<li class="ev new"><time>${pd(m.d).getDate()}<small>${MSHORT[pd(m.d).getMonth()]}</small></time><span class="dot"></span><div class="bd"><p>${esc(m.t)}</p><div class="m">Próximo · ${esc(fmtD(m.d))}</div></div></li>`).join('')}${evs.map(e=>`<li class="ev ${e.kind==='avance'?'avance':''}"><time>${pd(e.d).getDate()}<small>${MSHORT[pd(e.d).getMonth()]}</small></time><span class="dot"></span><div class="bd"><p>${esc(e.t)}</p><div class="m">${esc(fmtD(e.d))}</div></div></li>`).join('')}</ol></section>`:''}
-    <section class="d-sec"><h3>Temas</h3><div class="d-tags">${x.themes.map(t=>`<button type="button" class="tch" data-gotheme="${t}">${THEMES[t]}</button>`).join('')}</div></section>`;
+    <section class="d-sec d-sec-themes"><h3>Temas</h3><div class="d-tags">${x.themes.map(t=>`<button type="button" class="tch" data-gotheme="${t}">${THEMES[t]}</button>`).join('')}</div></section>`;
 }
 function openItem(id){
   const x=byId[id]; if(!x) return;
@@ -1543,14 +1565,14 @@ document.addEventListener('click',e=>{
   if(t.dataset.sortcol){const k=t.dataset.sortcol;TS=TS.k===k?{k,dir:-TS.dir}:{k,dir:['risk','prob','att','change','phase'].includes(k)?-1:1};render();return}
   if(t.dataset.go){const g=t.dataset.go;
     if(g==='todas') goMeasures({view:'cards'});
-    else if(g==='new') goMeasures({state:{onlyNew:true,sort:'new'}});
+    else if(g==='new') goMeasures({state:{onlyNew:true,sort:'att'}});
     else goMeasures({view:g}); return}
   if(t.dataset.gorisk){goMeasures({risk:t.dataset.gorisk,view:'cards'});return}
   if(t.dataset.goeffect){goMeasures({effect:t.dataset.goeffect,view:'cards'});return}
   if(t.dataset.gophase!==undefined){goMeasures({view:'pipeline'});return}
   if(t.dataset.gotheme){if(S.open)closeItem();goMeasures({state:{theme:t.dataset.gotheme}});return}
   if(t.hasAttribute('data-more')){const p=t.closest('.ccard').querySelector('.more');p.classList.toggle('open');t.textContent=p.classList.contains('open')?'Ver menos':'Leer completo';return}
-  if(t.id==='seeNew'){$('#banner').innerHTML='';goMeasures({state:{onlyNew:true,sort:'new'}});return}
+  if(t.id==='seeNew'){$('#banner').innerHTML='';goMeasures({state:{onlyNew:true,sort:'att'}});return}
   if(t.id==='onlyNew'){S.onlyNew=!S.onlyNew;render();return}
   if(t.id==='clearAll'||t.id==='clearAll2'){S.q='';$('#q').value='';$('#qClear').hidden=true;S.risks.clear();S.effects.clear();S.power=null;S.theme=null;S.onlyNew=false;render();return}
   if(t.id==='qClear'){S.q='';$('#q').value='';t.hidden=true;render();$('#q').focus();return}
@@ -1563,17 +1585,24 @@ document.addEventListener('click',e=>{
     return;
   }
   if(t.id==='btnReportPdf'){
-    const chgOrder={nuevo:0,avanzo:1,actualizado:2};
-    const novs=I.filter(x=>x.change).slice().sort((a,b)=>(chgOrder[a.change]??9)-(chgOrder[b.change]??9)||attRank(a.att)-attRank(b.att)||b.score-a.score||a.idx-b.idx);
+    const novs=I.filter(x=>x.change).slice().sort(byPriority);
     if(!novs.length){toast('No hay medidas con novedades en esta edición.');return}
+    const PWR_SECS=[
+      {k:'legislativo',t:'Medidas del Poder Legislativo',d:'Proyectos de ley y actos legislativos en trámite ante el Congreso de la República, ordenados por prioridad de atención (riesgo × probabilidad).'},
+      {k:'ejecutivo',t:'Medidas del Poder Ejecutivo',d:'Decretos, directivas, resoluciones y documentos de política expedidos o en consulta por el Gobierno nacional, ordenados por prioridad de atención.'},
+      {k:'territorial',t:'Medidas Territoriales',d:'Ordenanzas, acuerdos y disposiciones departamentales o municipales, ordenados por prioridad de atención.'}
+    ].map(s=>({...s,items:novs.filter(x=>x.power===s.k)})).filter(s=>s.items.length);
     const nwN=novs.filter(x=>x.change==='nuevo').length, avN=novs.filter(x=>x.change==='avanzo').length, upN=novs.filter(x=>x.change==='actualizado').length;
-    const cover=`<section class="report-cover">
+    let idxNum=0;
+    const idxRows=PWR_SECS.map(s=>`<tr class="idx-group"><td colspan="5">${esc(s.t)} (${s.items.length})</td></tr>`+
+      s.items.map(x=>`<tr><td>${++idxNum}</td><td><a class="idx-link" href="#pdf-${esc(x.id)}"><b>${esc(x.title)}</b></a><br><small>${esc(x.number)}</small></td><td>${CHANGE[x.change].l}</td><td>${RISK[x.risk].l}</td><td>${esc(ATTK[x.att].l)}</td></tr>`).join('')).join('');
+    const cover=`<section class="report-cover" id="pdf-cover">
       <div class="print-header-banner" aria-hidden="true">
-        <div class="p-left"><b>REPORTE CONSOLIDADO DE NOVEDADES</b><span>${esc(M.client)} · Edición ${esc(M.edition)}</span></div>
+        <div class="p-left"><b>REPORTE ${esc(M.edition.toUpperCase())}</b><span>${esc(M.client)} · Seguimiento regulatorio</span></div>
         <div class="p-right"><b>Corte:</b> ${esc(fmtD(M.corte))}</div>
       </div>
       <h1>Novedades regulatorias · ${esc(M.edition)}</h1>
-      <p class="rc-sub">${novs.length} ${plural(novs.length,'medida con movimiento','medidas con movimientos')} en el periodo para ${esc(M.client)}.</p>
+      <p class="rc-sub">${novs.length} ${plural(novs.length,'medida con movimiento','medidas con movimientos')} en el periodo para ${esc(M.client)}, ordenadas por prioridad de atención (riesgo × probabilidad).</p>
       <div class="report-kpis">
         <div class="report-kpi"><b>${novs.length}</b><span>Total novedades</span></div>
         <div class="report-kpi"><b>${nwN}</b><span>Nuevas</span></div>
@@ -1582,10 +1611,20 @@ document.addEventListener('click',e=>{
       </div>
       ${CODES.map(c=>`<div class="report-ctx"><h3>Panorama · ${esc(CTRY[c].name)}</h3><p>${esc(CTRY[c].summary)}</p></div>`).join('')}
       <table class="report-idx"><thead><tr><th>#</th><th>Medida</th><th>Novedad</th><th>Riesgo</th><th>Prioridad</th></tr></thead>
-      <tbody>${novs.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.title)}</b><br><small>${esc(x.number)}</small></td><td>${CHANGE[x.change].l}</td><td>${RISK[x.risk].l}</td><td>${esc(ATTK[x.att].l)}</td></tr>`).join('')}</tbody></table>
+      <tbody>${idxRows}</tbody></table>
     </section>`;
-    const pages=novs.map((x,i)=>`<article class="report-ficha">${fichaHTML(x,`FICHA ${i+1} DE ${novs.length} · REPORTE ${M.edition.toUpperCase()}`)}</article>`).join('');
-    $('#printReport').innerHTML=cover+pages;
+    const sectionsHtml=PWR_SECS.map(s=>{
+      const divider=`<section class="report-divider">
+        <p class="rd-k">Sección · Reporte ${esc(M.edition)}</p>
+        <h2>${esc(s.t)}</h2>
+        <p class="rd-desc">${esc(s.d)}</p>
+        <span class="rd-cnt">${s.items.length} ${plural(s.items.length,'medida con novedades','medidas con novedades')}</span>
+        <ol>${s.items.map(x=>`<li><a class="idx-link" href="#pdf-${esc(x.id)}"><b>${esc(x.title)}</b></a> · ${esc(ATTK[x.att].l)}</li>`).join('')}</ol>
+      </section>`;
+      const fichas=s.items.map(x=>`<article id="pdf-${esc(x.id)}" class="report-ficha">${fichaHTML(x,`REPORTE ${M.edition.toUpperCase()}`)}</article>`).join('');
+      return divider+fichas;
+    }).join('');
+    $('#printReport').innerHTML=cover+sectionsHtml;
     const cleanEd=(M.edition||'Reporte').replace(/[\\/:*?"<>|\s]+/g,'_');
     runPrint('print-report-all',`Reporte_Novedades_${cleanEd}`,()=>{$('#printReport').innerHTML=''});
     return;
